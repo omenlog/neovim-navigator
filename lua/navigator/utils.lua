@@ -14,7 +14,7 @@ M.is_set = is_set
 --- Returns the terminal program hosting Neovim.
 ---@return string|nil
 M.get_terminal_program = function()
-	if is_set(vim.env.REX_SESSION) and is_set(vim.env.REX_BLOCK) then
+	if is_set(vim.env.REX_BLOCK) then
 		return "rex"
 	end
 

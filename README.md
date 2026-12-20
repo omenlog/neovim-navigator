@@ -93,9 +93,7 @@ require("navigator").setup({
 
 ## Terminal integrations
 
-Navigator selects an integration from the terminal environment: MacTerm when
-`MACTERM_SESSION` is present, or Rex when both `REX_SESSION` and `REX_BLOCK`
-are present.
+Navigator detects Rex from `REX_BLOCK` and MacTerm from `MACTERM_SESSION`.
 
 ### MacTerm
 
@@ -161,12 +159,12 @@ If this command fails, ensure `macterm` is installed and available in the
 Verify that Neovim was started inside Rex and can find the Rex CLI:
 
 ```vim
-:echo $REX_SESSION
 :echo $REX_BLOCK
-:!rex config reload
+:!rex whoami --json
+:!rex config check
 ```
 
-Both environment variables must be non-empty. Also verify that the generated
+`REX_BLOCK` should match `block_id` in the output of `rex whoami`. Verify that the generated
 `navigator.lua` and its `require("navigator")` loader are present under Rex's
 configuration directory. If Rex shortcuts still take precedence, remove the
 matching shortcuts from Rex's **Change Shortcut...** menu.
